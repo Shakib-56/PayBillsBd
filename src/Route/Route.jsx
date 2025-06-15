@@ -8,6 +8,8 @@ import Register from "../Components/Register/Register";
 import MyProfile from "../Components/MyProfile/MyProfile";
 import Bills from "../Components/Bills/Bills";
 import BillDetails from "../Components/BillDetails/BillDetails";
+import ErrorLayOut from "../Components/Error/ErrorLayOut";
+import PageError from "../Components/Error/PageError";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -27,7 +29,7 @@ const router = createBrowserRouter([
            path:"my-profile",
           Component:MyProfile
         },{
-           path:"bils",
+           path:"bills",
            Component:Bills
         },
         {
@@ -38,7 +40,7 @@ const router = createBrowserRouter([
     
         {
           path:"*",
-          element:<ErrorLayout><PageError></PageError></ErrorLayout>
+          element:<ErrorLayOut><PageError></PageError></ErrorLayOut>
         }
         
     ]
