@@ -1,11 +1,31 @@
 import React from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
 import logo from "../../assets/logo-3.png"
+import { useContext } from 'react';
+import { AuthContext } from '../../Context/AuthContext';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
+  const { user, signOutUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+    const handleSignOut = () => {
+    signOutUser().then(() => {
+      Swal.fire({
+        title: "Sign out successful!",
+        icon: "success",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+      navigate("/login");
+    }).catch(error => {
+
+    });
+  };
   const linkClass=({isActive})=>{
-     return isActive ?"bg-green-800 text-gray-200 underline px-3 rounded":" hover:bg-green-200"
+     return isActive ?"bg-green-800 text-gray-200  px-3 rounded":" hover:bg-green-200"
     }
+    // 
     const links=<>
     <li><NavLink className={linkClass} to={"/"}>Home</NavLink></li>
     <li><NavLink className={linkClass} to={"/bills"}>Bills</NavLink></li>

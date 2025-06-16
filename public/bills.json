@@ -1,0 +1,50 @@
+[
+    {
+        "id": "1",
+        "bill_type": "electricity",
+        "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
+        "organization": "DESCO",
+        "amount": 1250.5,
+        "due_date": "2025-07-10"
+    },
+    {
+        "id": "2",
+        "bill_type": "gas",
+        "icon": "https://i.ibb.co/sJPLVnLh/titas-slider.png",
+        "organization": "Tista",
+        "amount": 780.0,
+        "due_date": "2025-07-15"
+    },
+    {
+        "id": "3",
+        "bill_type": "internet",
+        "icon": "https://i.ibb.co/xKyLx8XM/jbc-slider.png",
+        "organization": "FiberNet",
+        "amount": 999.99,
+        "due_date": "2025-07-05"
+    },
+    {
+        "id": "4",
+        "bill_type": "electricity",
+        "icon": "https://i.ibb.co/tPnDsNxb/Nesco-slider.png",
+        "organization": "NESCO",
+        "amount": 980.0,
+        "due_date": "2025-07-18"
+    },
+    {
+        "id": "5",
+        "bill_type": "credit card",
+        "icon": "https://i.ibb.co/xKyLx8XM/jbc-slider.png",
+        "organization": "City Bank",
+        "amount": 5000.0,
+        "due_date": "2025-07-18"
+    },
+    {
+        "id": "6",
+        "bill_type": "tuition",
+        "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
+        "organization": "Sunrise School",
+        "amount": 3500.0,
+        "due_date": "2025-07-25"
+    }
+]
