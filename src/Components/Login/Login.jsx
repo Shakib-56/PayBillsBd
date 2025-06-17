@@ -1,9 +1,134 @@
-import React from 'react'
+import { Link } from "react-router";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../Context/AuthContext";
+import { useNavigate } from "react-router";
+import { FcGoogle } from "react-icons/fc";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import Swal from "sweetalert2";
 
-function Login() {
+const Login = () => {
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
+  const { signInUser, SignInWithGoogle, setUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    setErrorMessage("");
+
+    // Password validation
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if (!passwordRegex.test(password)) {
+      setErrorMessage(
+        "Password must have one lowercase, one uppercase, one digit, and be 6 characters or longer."
+      );
+      return;
+    }
+
+    // Sign in user
+    signInUser(email, password)
+      .then((result) => {
+        const loggedUser = result.user;
+        Swal.fire({
+          title: `${loggedUser.displayName} you are successfully logged in`,
+          icon: "success",
+          draggable: true,
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        return Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.message}`,
+          footer: '<a href="#">Why do I have this issue?</a>',
+        });
+      });
+  };
+
+  const handleGoogleSignup = () => {
+    SignInWithGoogle()
+      .then((result) => {
+        console.log(result.user);
+        setUser(result.user);
+        navigate("/");
+      })
+      .catch((err) => setErrorMessage(err.message));
+  };
+
   return (
-    <div>Login</div>
-  )
-}
+    <div className="mx-auto max-w-7xl my-10 flex justify-center px-6 md:px-20">
+      <div className="card bg-base-100 w-full max-w-sm shadow-sm border border-green-600">
+        <div className="card-body">
+          <h2 className="text-2xl text-center font-[inter-font]">Login</h2>
+          <form onSubmit={handleLogin}>
+            <label className="label">Email</label>
+            <input
+              type="email"
+              name="email"
+              className="input"
+              placeholder="Email"
+              required
+            />
 
-export default Login
+            <div className="relative">
+              <label className="label">Password</label>
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                className="input"
+                placeholder="Password"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-6 top-6 btn btn-xs"
+              >
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
+              </button>
+            </div>
+
+            <div>
+              <a className="link link-hover">Forgot password?</a>
+            </div>
+
+            {errorMessage && <p className="text-red-600">{errorMessage}</p>}
+
+            <button
+              type="submit"
+              className="btn btn-neutral bg-green-600 border-none text-lg mt-4 w-full"
+            >
+              Login
+            </button>
+          </form>
+
+          <p className="text-center text-lg font-bold my-2">or</p>
+
+          <div>
+            <button
+              onClick={handleGoogleSignup}
+              className="cursor-pointer py-2 bg-base-200 w-full rounded flex items-center justify-center border border-green-400 gap-2"
+            >
+              <FcGoogle size={25} />
+              Logged with Google
+            </button>
+          </div>
+
+          <p className="text-center mt-4">
+            New user? Please{" "}
+            <Link className="text-blue-500 underline" to="/register">
+              Register
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
