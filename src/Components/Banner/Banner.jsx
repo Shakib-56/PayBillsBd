@@ -1,6 +1,7 @@
 import React from "react";
 import GlideSlider from "../GlidSlider/GlidSlider";
 import { NavLink } from "react-router";
+import LogoCarousal from "../GlidSlider/LogoCarousal";
 
 const Banner = () => {
   return (

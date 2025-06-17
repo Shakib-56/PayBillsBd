@@ -1,7 +1,12 @@
 import React, { useEffect } from "react";
 import Glide from "@glidejs/glide";
+import desco from "../../assets/desco.png";
+import jbc from "../../assets/JBC_Logo.png";
+import nesco from "../../assets/nesco-logo.png";
+import polliBiddut from "../../assets/polliBiddut.png";
+import titas from "../../assets/titas-logo.png";
 
-export default function CarouselLogo() {
+const LogoCarousal = () => {
   useEffect(() => {
     const slider = new Glide(".glide-09", {
       type: "carousel",
@@ -32,51 +37,46 @@ export default function CarouselLogo() {
 
   return (
     <>
-      {/*<!-- Component: Testimonial carousel --> */}
-      <div className="glide-09 relative w-full">
-        {/* <!-- Slides --> */}
-        <div data-glide-el="track">
-          <ul className="whitespace-no-wrap flex-no-wrap [backface-visibility: hidden] [transform-style: preserve-3d] [touch-action: pan-Y] [will-change: transform] relative flex w-full overflow-hidden p-0">
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-1.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-2.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-3.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-4.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-5.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-            <li>
-              <img
-                src="https://Tailwindmix.b-cdn.net/carousel/logos/carousel-logo-image-6.svg"
-                className="m-auto h-20 max-h-full w-auto max-w-full"
-              />
-            </li>
-          </ul>
+      <div className="max-w-7xl px-20 py-10 overflow-x-hidden bg-green-100 mx-auto">
+        <div className="glide-09 relative">
+          {/* <!-- Slides --> */}
+          <div data-glide-el="track">
+            <ul className="whitespace-no-wrap  flex-no-wrap [backface-visibility: hidden] [transform-style: preserve-3d] [touch-action: pan-Y] [will-change: transform] relative flex w-full overflow-hidden p-0">
+              <li>
+                <img
+                  src={titas}
+                  className="m-auto h-20  shadow-sm max-h-full w-auto max-w-full"
+                />
+              </li>
+              <li>
+                <img
+                  src={nesco}
+                  className="m-auto h-20 max-h-full w-auto max-w-full"
+                />
+              </li>
+              <li>
+                <img
+                  src={jbc}
+                  className="m-auto h-20 max-h-full w-auto max-w-full"
+                />
+              </li>
+              <li>
+                <img
+                  src={polliBiddut}
+                  className="m-auto h-20 max-h-full w-auto max-w-full"
+                />
+              </li>
+              <li>
+                <img
+                  src={desco}
+                  className="m-auto h-20 max-h-full w-auto max-w-full"
+                />
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-      {/*<!-- End Testimonial carousel --> */}
     </>
   );
-}
+};
+export default LogoCarousal;
