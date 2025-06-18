@@ -33,7 +33,7 @@ const UserMenu = () => {
         <img
           src={user.photoURL || "https://i.ibb.co/2M0L4LF/user.png"}
           alt="Profile"
-          className="w-16 h-10 rounded-full border"
+          className="w-10 h-10 lg:w-16 rounded-full border"
         />
       </div>
 

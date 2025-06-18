@@ -37,7 +37,7 @@ const LogoCarousal = () => {
 
   return (
     <>
-      <div className="max-w-7xl px-20 py-10 overflow-x-hidden bg-green-100 mx-auto">
+      <div className="max-w-7xl md:px-20 md:py-10 py-6 overflow-x-hidden bg-green-100 mx-auto">
         <div className="glide-09 relative">
           {/* <!-- Slides --> */}
           <div data-glide-el="track">

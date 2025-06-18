@@ -8,14 +8,14 @@ import { FaArrowRight } from "react-icons/fa6";
 
 const OurService = () => {
   return (
-    <div className="grid grid-cols-2 max-w-7xl px-20 py-20 bg-green-50">
-      <div className="space-y-8 flex flex-col  justify-center items-start">
-        <h2 className="text-5xl leading-12 font-[inter-font] font-bold">
+    <div className="grid grid-cols-1  lg:grid-cols-2 items-center max-w-7xl p-6 md:px-20 md:py-20 lg:px-20 lg:py-20 bg-green-50">
+      <div className="space-y-8 flex flex-col md:justify-center  lg:justify-center items-center md:items-start lg:items-start">
+        <h2 className="text-2xl md:text-4xl lg:text-5xl leading-12 text-center font-[inter-font] md:text-start lg:text-start font-bold">
           <span className="text-green-500">Smart Banking </span> Solutions
           Designed for Your{" "}
           <span className="text-green-500">Everyday Needs</span>
         </h2>
-        <p className="font-[inter-font]">
+        <p className="font-[inter-font] text-center md:text-start">
           Experience the easiest way to stay on top of your finances. From
           utility bills and credit cards to school fees and more—pay everything
           in one place, anytime, anywhere. Fast, secure, and built to simplify
@@ -31,7 +31,7 @@ const OurService = () => {
           </Link>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-4 p-2">
+      <div className="grid grid-cols-1 mt-4 md:grid-cols-2 gap-4 p-2">
         <div className="overflow-hidden text-center bg-base-50 rounded shadow-lg text-slate-500 shadow-slate-200">
           <div className="p-6 flex  items-center justify-center">
             <figure className="p-6 pb-0">
@@ -58,7 +58,7 @@ const OurService = () => {
             </div>
           </div>
         </div>
-        <div className="overflow-hidden text-center hover:bg-green-50 rounded hover:shadow-xl text-slate-500 shadow-slate-200 transform translate-y-4 ">
+        <div className="overflow-hidden text-center hover:bg-green-50 rounded hover:shadow-xl text-slate-500 shadow-slate-200 md:transform md:translate-y-4 ">
           {/*  <!-- Body--> */}
           <div className="p-2 flex  items-center justify-center">
             <figure className="p-6 pb-0">
@@ -107,7 +107,7 @@ const OurService = () => {
             </div>
           </div>
         </div>
-        <div className="overflow-hidden text-center hover:bg-green-50 rounded hover:shadow-xl text-slate-500 shadow-slate-200 transform translate-4 mt-2 ">
+        <div className="overflow-hidden text-center hover:bg-green-50 rounded hover:shadow-xl text-slate-500 shadow-slate-200 md:transform md:translate-4 mt-2 ">
           {/*  <!-- Body--> */}
           <div className="p-6 flex items-center">
             <figure className="p-6 pb-0">

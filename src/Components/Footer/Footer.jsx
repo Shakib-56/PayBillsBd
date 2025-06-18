@@ -15,8 +15,8 @@ const Footer = () => {
       <footer>
         {/* <!-- Main footer --> */}
         <div className="pt-16 pb-12 text-sm border-t border-slate-200 bg-green-200">
-          <div className="container px-20 mx-auto">
-            <div className="grid grid-cols-4 gap-6">
+          <div className="container p-4 md:px-20 mx-auto">
+            <div className="grid md:grid-cols-4 gap-6">
               <div className="col-span-2" aria-labelledby="footer-header">
                 <a
                   id="WindUI-5-logo"
@@ -69,37 +69,17 @@ const Footer = () => {
         </div>
         {/* <!-- Sub Footer --> */}
         <div className="py-4  font-[inter-font] text-gray-200 text-lg border-t border-slate-200 bg-green-600">
-          <div className="container px-20 mx-auto">
-            <div className="grid items-center grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
-              <div className="col-span-2 md:col-span-4 lg:col-span-6">
+          <div className="container p-2 md:px-20 mx-auto">
+            <div className="grid md:items-star  t lg:items-start lg:justify-evenly grid-cols-1 gap-1 md:grid-cols-2 ">
+              <div className="text-center">
                 Copyright © 2025 - All right reserved by PayBillsBd
               </div>
-              <nav
-                className="col-span-3 md:col-span-4 lg:col-span-6"
-                aria-labelledby="subfooter-links-3-sub"
-              >
-                <h3 className="sr-only" id="subfooter-links-3-sub">
-                  Get in touch
-                </h3>
-                <ul className="flex flex-wrap items-center justify-end gap-2 lg:gap-4">
-                  <li className="leading-6">
-                    <a
-                      href="javascript:void(0)"
-                      className="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
-                    >
-                      Privacy
-                    </a>
-                  </li>
-                  <li className="leading-6">
-                    <a
-                      href="javascript:void(0)"
-                      className="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
-                    >
-                      Cookies
-                    </a>
-                  </li>
+              <div>
+                <ul className="flex  items-center justify-center md:justify-end  gap-2 lg:gap-4">
+                  <Link to={"/privacy-policy"}>Privacy Policy</Link>
+                  <Link to={"/terms-conditions"}>Terms Conditions</Link>
                 </ul>
-              </nav>
+              </div>
             </div>
           </div>
         </div>
