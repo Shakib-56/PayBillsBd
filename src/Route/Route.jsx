@@ -1,6 +1,4 @@
-import {
-  createBrowserRouter
-} from "react-router";
+import { createBrowserRouter } from "react-router";
 import MainLayOut from "../MainLayOut/MainLayOut";
 import Home from "../Components/Home/Home";
 import Login from "../Components/Login/Login";
@@ -10,45 +8,64 @@ import Bills from "../Components/Bills/Bills";
 import BillDetails from "../Components/BillDetails/BillDetails";
 import ErrorLayOut from "../Components/Error/ErrorLayOut";
 import PageError from "../Components/Error/PageError";
+import PrivateRoute from "./PrivateRoute";
 const router = createBrowserRouter([
   {
     path: "/",
-    Component:MainLayOut,
-    children:[
-        {
-            index:true,
-            Component:Home
-        },
-        {
-            path:"login",
-            Component:Login
-        },{
-            path:"register",
-            Component:Register
-        },{
-           path:"my-profile",
-          Component:MyProfile
-        },{
-           path:"bills",
-           Component:Bills
-        },
-        {
-           path:"bill-details",
-           Component:BillDetails
-           
-        },
-    
-        {
-          path:"*",
-          element:<ErrorLayOut><PageError></PageError></ErrorLayOut>
-        }
-        
-    ]
+    Component: MainLayOut,
+    children: [
+      {
+        index: true,
+        Component: Home,
+      },
+      {
+        path: "login",
+        Component: Login,
+      },
+      {
+        path: "register",
+        Component: Register,
+      },
+      {
+        path: "my-profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "bills",
+        element: (
+          <PrivateRoute>
+            {" "}
+            <Bills></Bills>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "bill-details",
+        element: (
+          <PrivateRoute>
+            <BillDetails></BillDetails>
+          </PrivateRoute>
+        ),
+      },
+
+      {
+        path: "*",
+        element: (
+          <ErrorLayOut>
+            <PageError></PageError>
+          </ErrorLayOut>
+        ),
+      },
+    ],
   },
   {
-    path:"*",
-    element:<PageError></PageError>
-  }
+    path: "*",
+    element: <PageError></PageError>,
+  },
 ]);
 
 export default router;
