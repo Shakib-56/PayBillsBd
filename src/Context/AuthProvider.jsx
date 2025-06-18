@@ -18,6 +18,7 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const provider = new GoogleAuthProvider();
+  const [balence, setBalence] = useState(10000);
   const createUser = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };
@@ -40,6 +41,8 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
   const userInfo = {
+    balence,
+    setBalence,
     user,
     loading,
     setUser,

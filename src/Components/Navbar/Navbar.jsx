@@ -5,6 +5,7 @@ import { useContext } from "react";
 import { AuthContext } from "../../Context/AuthContext";
 import Swal from "sweetalert2";
 import { FaSignOutAlt } from "react-icons/fa";
+import UserMenu from "../UserMenue/UserMenu";
 
 const Navbar = () => {
   const { user, signOutUser } = useContext(AuthContext);
@@ -19,7 +20,7 @@ const Navbar = () => {
           timer: 2000,
           showConfirmButton: false,
         });
-        navigate("/");
+        navigate("/login");
       })
       .catch((error) => {});
   };
@@ -42,6 +43,11 @@ const Navbar = () => {
       ) : (
         <>
           <li>
+            <NavLink className={linkClass} to={"/"}>
+              Home
+            </NavLink>
+          </li>
+          <li>
             <NavLink className={linkClass} to={"/bills"}>
               Bills
             </NavLink>
@@ -58,7 +64,7 @@ const Navbar = () => {
 
   return (
     <div>
-      <div className="navbar max-w-7xl px-20 mx-auto bg-base-100 shadow-sm">
+      <div className="navbar max-w-7xl lg:px-20 mx-auto bg-base-100 shadow-sm">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -95,13 +101,13 @@ const Navbar = () => {
         <div className="navbar-end">
           {user ? (
             <>
-              <div>
+              <div className="flex gap-4">
+                <UserMenu></UserMenu>
                 <button
                   onClick={handleSignOut}
-                  className="bg-green-600 flex items-center px-6 rounded-lg font-[inter-font] text-white py-2 space-x-2 text-lg"
+                  className="w-full py-1 px-3 text-gray-200 bg-green-800 hover:bg-green-600 rounded"
                 >
-                  {" "}
-                  <FaSignOutAlt /> Sign Out
+                  Logout
                 </button>
               </div>
             </>
@@ -110,7 +116,7 @@ const Navbar = () => {
               <ul className="menu menu-horizontal px-1 space-x-2">
                 <li>
                   <NavLink
-                    className={`${linkClass} bg-green-700`}
+                    className={`${linkClass} bg-green-800`}
                     to={"/login"}
                   >
                     Login
@@ -118,7 +124,7 @@ const Navbar = () => {
                 </li>
                 <li>
                   <NavLink
-                    className={`${linkClass} bg-green-700`}
+                    className={`${linkClass} bg-green-800`}
                     to={"/register"}
                   >
                     Register
