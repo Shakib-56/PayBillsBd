@@ -9,6 +9,7 @@ import BillDetails from "../Components/BillDetails/BillDetails";
 import ErrorLayOut from "../Components/Error/ErrorLayOut";
 import PageError from "../Components/Error/PageError";
 import PrivateRoute from "./PrivateRoute";
+import UpdateProfile from "../Components/UpdateProfile/UpdateProfile";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -51,7 +52,14 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
-
+      {
+        path: "update-profile",
+        element: (
+          <PrivateRoute>
+            <UpdateProfile></UpdateProfile>
+          </PrivateRoute>
+        ),
+      },
       {
         path: "*",
         element: (

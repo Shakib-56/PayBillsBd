@@ -3,6 +3,7 @@ import { AuthContext } from "../../Context/AuthContext";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import Loading from "../Loader/Loading";
 
 const UserMenu = () => {
   const { user, signOutUser, balence } = useContext(AuthContext);
@@ -39,7 +40,13 @@ const UserMenu = () => {
 
       {open && (
         <div className="absolute right-0 mt-2 w-56 bg-white shadow-lg rounded-md z-50 p-4 space-y-2">
-          <p className="font-semibold">{user.displayName || "No Name"}</p>
+          <p className="font-semibold">
+            {user.displayName || (
+              <>
+                <Loading></Loading>
+              </>
+            )}
+          </p>
           <p className="text-sm text-gray-600">{user.email}</p>
           <p>Balance:{balence} Tk</p>
           <button
