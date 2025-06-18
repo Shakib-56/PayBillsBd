@@ -15,7 +15,7 @@ const OurService = () => {
           Designed for Your{" "}
           <span className="text-green-500">Everyday Needs</span>
         </h2>
-        <p>
+        <p className="font-[inter-font]">
           Experience the easiest way to stay on top of your finances. From
           utility bills and credit cards to school fees and more—pay everything
           in one place, anytime, anywhere. Fast, secure, and built to simplify
@@ -46,7 +46,7 @@ const OurService = () => {
             </h3>
           </div>
           <div>
-            <p className="text-sm text-start p-4">
+            <p className="text-sm text-start font-[inter-font] p-4">
               Manage all your utility bills - electricity, gas , water, tuition,
               and credit cards - in one secure dashboard.
             </p>
@@ -69,7 +69,7 @@ const OurService = () => {
             </h3>
           </div>
           <div>
-            <p className="text-sm p-4 text-start">
+            <p className="text-sm p-4 font-[inter-font] text-start">
               Bank-level encrypted transactions with PCI-DSS compliance,
               partnered directly with DESCO, Titas, and WASA. Pay the exact
               amount shown no hidden fees and earn cashback on eligible bills,
@@ -94,7 +94,7 @@ const OurService = () => {
             </h3>
           </div>
           <div>
-            <p className="text-sm text-start p-4">
+            <p className="text-sm text-start font-[inter-font] p-4">
               Clear bills in under 30 seconds from any device, with auto-pay
               options and smart reminders to never miss due dates.
               Mobile-optimized for payments on-the-go.
@@ -118,7 +118,7 @@ const OurService = () => {
             </h3>
           </div>
           <div>
-            <p className="p-4 text-sm text-start">
+            <p className="p-4 text-sm font-[inter-font] text-start">
               24/7 assistance in Bengali and English via call, chat, or email.
               Your questions answered by real humans, anytime.
             </p>

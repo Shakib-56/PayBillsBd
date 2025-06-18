@@ -13,7 +13,7 @@ const Banner = () => {
           <span className="text-green-600">Utility Bill</span>
           <span className="ml-4">Payments</span>
         </h2>
-        <p>
+        <p className="font-[inter-font]">
           Pay all your monthly bills—credit cards, electricity, gas, water,
           internet, and more—in one secure platform. Fast, reliable, and
           stress-free. Stay organized and never miss a due date again.
