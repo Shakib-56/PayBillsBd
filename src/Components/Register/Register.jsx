@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link, useNavigate } from "react-router";
 import { use } from "react";
 import { AuthContext } from "../../Context/AuthContext";
@@ -14,7 +14,8 @@ const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  const { createUser, SignInWithGoogle, setUser, user } = use(AuthContext);
+  const { createUser, SignInWithGoogle, setUser, user } =
+    useContext(AuthContext);
   console.log(user);
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -36,13 +37,27 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
+        const loggedUser = result.user;
+        Swal.fire({
+          title: `${loggedUser.displayName} you are successfully Registered your Account`,
+          icon: "success",
+          draggable: true,
+        });
+        navigate("/");
+
         updateProfile(auth.currentUser, {
           displayName: name,
           photoURL: photoURL,
         });
         setUser(newUser);
       })
-      .catch((error) => setErrorMessage(error.message));
+      .catch((error) => {
+        return Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.message}`,
+        });
+      });
   };
   const handleGoogleSignup = async () => {
     SignInWithGoogle()
