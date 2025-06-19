@@ -47,8 +47,14 @@ function UpdateProfile() {
   };
 
   return (
-    <div>
-      <form onSubmit={handleUpdateProfile}>
+    <div className="md:max-w-7xl px-4 md:px-20 mx-auto text py-5 font-[inter-font]">
+      <div className="text-4xl my-4 text-center">
+        <h2>Update Profile</h2>
+      </div>
+      <form
+        className="border-1 border-green-600 p-6 rounded-xl"
+        onSubmit={handleUpdateProfile}
+      >
         <fieldset className="fieldset p-2">
           <label className="label text-xl">Name</label>
           <input
@@ -59,7 +65,6 @@ function UpdateProfile() {
             defaultValue={user?.displayName}
           />
         </fieldset>
-
         <fieldset className="fieldset p-2">
           <label className="label text-xl">Photo</label>
           <input
@@ -72,7 +77,7 @@ function UpdateProfile() {
         </fieldset>
 
         <input
-          className="btn w-full bg-red-600 text-white border mt-4"
+          className="btn w-full bg-green-600 text-white border mt-4"
           type="submit"
           value="Update Profile"
         />
