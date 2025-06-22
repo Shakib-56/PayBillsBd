@@ -52,7 +52,6 @@ const Login = () => {
   const handleGoogleSignup = () => {
     SignInWithGoogle()
       .then((result) => {
-        console.log(result.user);
         setUser(result.user);
         navigate("/");
       })

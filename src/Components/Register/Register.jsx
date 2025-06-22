@@ -16,7 +16,6 @@ const Register = () => {
 
   const { createUser, SignInWithGoogle, setUser, user } =
     useContext(AuthContext);
-  console.log(user);
   const handleSignUp = (e) => {
     e.preventDefault();
     const form = e.target;

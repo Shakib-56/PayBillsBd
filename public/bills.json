@@ -1,50 +1,110 @@
 [
-    {
-        "id": "1",
-        "bill_type": "electricity",
-        "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
-        "organization": "DESCO",
-        "amount": 1250.5,
-        "due_date": "2025-07-10"
-    },
-    {
-        "id": "2",
-        "bill_type": "gas",
-        "icon": "https://i.ibb.co/sJPLVnLh/titas-slider.png",
-        "organization": "Tista",
-        "amount": 780.0,
-        "due_date": "2025-07-15"
-    },
-    {
-        "id": "3",
-        "bill_type": "internet",
-        "icon": "https://i.ibb.co/xKyLx8XM/jbc-slider.png",
-        "organization": "FiberNet",
-        "amount": 999.99,
-        "due_date": "2025-07-05"
-    },
-    {
-        "id": "4",
-        "bill_type": "electricity",
-        "icon": "https://i.ibb.co/tPnDsNxb/Nesco-slider.png",
-        "organization": "NESCO",
-        "amount": 980.0,
-        "due_date": "2025-07-18"
-    },
-    {
-        "id": "5",
-        "bill_type": "credit card",
-        "icon": "https://i.ibb.co/xKyLx8XM/jbc-slider.png",
-        "organization": "City Bank",
-        "amount": 5000.0,
-        "due_date": "2025-07-18"
-    },
-    {
-        "id": "6",
-        "bill_type": "tuition",
-        "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
-        "organization": "Sunrise School",
-        "amount": 3500.0,
-        "due_date": "2025-07-25"
-    }
+  {
+    "id": 1,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
+    "organization": "DPDC Postpaid",
+    "amount": 1200,
+    "due_date": "2025-06-25",
+    "description": "Monthly electricity bill for Dhaka Power Distribution Company Limited (postpaid connection)."
+  },
+  {
+    "id": 2,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/bRJnz6vV/Electricity-slider.png",
+    "organization": "DPDC Prepaid",
+    "amount": 800,
+    "due_date": "2025-06-28",
+    "description": "Prepaid electricity bill recharge for DPDC customers."
+  },
+  {
+    "id": 3,
+    "bill_type": "internet",
+    "icon": "https://i.ibb.co/LDy6gtzB/btcl-icon.png",
+    "organization": "BTCL",
+    "amount": 450,
+    "due_date": "2025-06-30",
+    "description": "Broadband and landline internet bill for Bangladesh Telecommunications Company Limited."
+  },
+  {
+    "id": 4,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/HD4Rrsht/image.png",
+    "organization": "Palli Bidyut Postpaid",
+    "amount": 700,
+    "due_date": "2025-06-26",
+    "description": "Postpaid electricity bill for rural areas under Palli Bidyut Board."
+  },
+  {
+    "id": 5,
+    "bill_type": "water",
+    "icon": "https://i.ibb.co/PscP0P2c/image.png",
+    "organization": "Dhaka WASA",
+    "amount": 300,
+    "due_date": "2025-06-27",
+    "description": "Monthly water bill from Dhaka Water Supply and Sewerage Authority."
+  },
+  {
+    "id": 6,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/fzRnPbjN/image.png",
+    "organization": "DESCO Postpaid",
+    "amount": 1100,
+    "due_date": "2025-06-25",
+    "description": "Electricity bill payment for postpaid users under DESCO."
+  },
+  {
+    "id": 7,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/fzRnPbjN/image.png",
+    "organization": "DESCO Prepaid",
+    "amount": 850,
+    "due_date": "2025-06-29",
+    "description": "Recharge your prepaid meter under Dhaka Electric Supply Company."
+  },
+  {
+    "id": 8,
+    "bill_type": "insurance",
+    "icon": "https://i.ibb.co/xKyLx8XM/jbc-slider.png",
+    "organization": "Jiban Bima Corporation",
+    "amount": 650,
+    "due_date": "2025-06-30",
+    "description": "Premium payment for life insurance under Jiban Bima Corporation."
+  },
+  {
+    "id": 9,
+    "bill_type": "gas",
+    "icon": "https://i.ibb.co/sJPLVnLh/titas-slider.png",
+    "organization": "TITAS Metered",
+    "amount": 400,
+    "due_date": "2025-06-26",
+    "description": "Monthly gas bill for metered TITAS Gas connections."
+  },
+  {
+    "id": 10,
+    "bill_type": "gas",
+    "icon": "https://i.ibb.co/sJPLVnLh/titas-slider.png",
+    "organization": "TITAS Domestic",
+    "amount": 300,
+    "due_date": "2025-06-25",
+    "description": "Fixed gas bill for domestic users of TITAS Gas."
+  },
+  {
+    "id": 11,
+    "bill_type": "gas",
+    "icon": "https://i.ibb.co/sJPLVnLh/titas-slider.png",
+    "organization": "TITAS Demand Note",
+    "amount": 550,
+    "due_date": "2025-06-28",
+    "description": "Special gas bill or due payment issued under TITAS Gas Demand Note."
+  },
+  {
+    "id": 12,
+    "bill_type": "electricity",
+    "icon": "https://i.ibb.co/tPnDsNxb/Nesco-slider.png",
+    "organization": "NESCO Postpaid",
+    "amount": 950,
+    "due_date": "2025-06-24",
+    "description": "Postpaid electricity bill under Northern Electricity Supply Company."
+  }
 ]

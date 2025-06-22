@@ -105,7 +105,7 @@ const Navbar = () => {
                 <UserMenu></UserMenu>
                 <button
                   onClick={handleSignOut}
-                  className="w-full py-1 px-3 lg:block hidden text-gray-200 bg-green-800 hover:bg-green-600 rounded"
+                  className=" px-3  hidden text-gray-200 bg-green-800 hover:bg-green-600 rounded"
                 >
                   Logout
                 </button>

@@ -18,7 +18,13 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const provider = new GoogleAuthProvider();
-  const [balence, setBalence] = useState(10000);
+  const [balence, setBalence] = useState(() => {
+    const storedBalance = localStorage.getItem("userBalance");
+    return storedBalance ? parseInt(storedBalance) : 10000;
+  });
+  useEffect(() => {
+    localStorage.setItem("userBalance", balence);
+  }, [balence]);
   const createUser = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };

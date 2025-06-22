@@ -37,6 +37,7 @@ const router = createBrowserRouter([
       },
       {
         path: "bills",
+        loader: () => fetch("/bills.json"),
         element: (
           <PrivateRoute>
             {" "}
@@ -45,7 +46,33 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/bills/:id",
+        loader: async ({ params }) => {
+          const res = await fetch("/bills.json");
+          const data = await res.json();
+          return data.find((bill) => bill.id === Number(params.id));
+        },
+        element: (
+          <PrivateRoute>
+            <BillDetails></BillDetails>
+          </PrivateRoute>
+        ),
+      },
+      {
         path: "bill-details",
+        element: (
+          <PrivateRoute>
+            <BillDetails></BillDetails>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "bill-details/:id",
+        loader: async ({ params }) => {
+          const res = await fetch("/bills.json");
+          const data = await res.json();
+          return data.find((bill) => bill.id === params.id);
+        },
         element: (
           <PrivateRoute>
             <BillDetails></BillDetails>
