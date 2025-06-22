@@ -52,8 +52,15 @@ const Login = () => {
   const handleGoogleSignup = () => {
     SignInWithGoogle()
       .then((result) => {
+        const loggedUser = result.user;
+        Swal.fire({
+          title: `${loggedUser.displayName} you are successfully logged in`,
+          icon: "success",
+          draggable: true,
+        });
+
         setUser(result.user);
-        navigate("/");
+        navigate("/");gi
       })
       .catch((err) => setErrorMessage(err.message));
   };
