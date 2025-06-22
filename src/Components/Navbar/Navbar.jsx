@@ -15,7 +15,7 @@ const Navbar = () => {
     signOutUser()
       .then(() => {
         Swal.fire({
-          title: "Sign out successful!",
+          title: "Log out successful!",
           icon: "success",
           timer: 2000,
           showConfirmButton: false,
