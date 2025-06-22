@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
 
-const ErrorLayOut = () => {
+const ErrorLayout = ({ children }) => {
   return (
-    <div>ErrorLayOut</div>
-  )
-}
+    <div className="min-h-screen flex flex-col">
+      <main className="flex-grow">{children}</main>
+      {/* No footer included */}
+    </div>
+  );
+};
 
-export default ErrorLayOut
+export default ErrorLayout;
