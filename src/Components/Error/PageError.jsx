@@ -5,7 +5,7 @@ import ErrorAnimation from "../ErrorAnimation/ErrorAnimation";
 const PageError = () => {
   return (
     <div>
-      <div className="bg-red-50 max-w-screen min-h-screen mx-auto  flex flex-col  justify-center items-center text-center">
+      <div className="bg-green-50 max-w-screen min-h-screen mx-auto  flex flex-col  justify-center items-center text-center">
         <div className=" shadow-sm  bg-white rounded-4xl my-4">
           <ErrorAnimation></ErrorAnimation>
         </div>
