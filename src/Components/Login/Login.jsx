@@ -5,6 +5,9 @@ import { useNavigate } from "react-router";
 import { FcGoogle } from "react-icons/fc";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import Swal from "sweetalert2";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { useRef } from "react";
+import { auth } from "../../Authentication/firebase.init";
 
 const Login = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -13,6 +16,28 @@ const Login = () => {
   const { signInUser, SignInWithGoogle, setUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  const emailRef = useRef(null);
+  const handleResetPassword = () => {
+    if (!emailRef.current?.value) {
+      // Add null check
+      setErrorMessage("Please enter your email first");
+      return;
+    }
+    console.log(emailRef.current.value);
+    const email = emailRef.current.value;
+    setErrorMessage(" ");
+    sendPasswordResetEmail(auth, email)
+      .then(() => {
+        Swal.fire({
+          title: "A password reset email is sent.Please check your email",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((err) => {
+        setErrorMessage(err.message);
+      });
+  };
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -60,7 +85,7 @@ const Login = () => {
         });
 
         setUser(result.user);
-        navigate("/");gi
+        navigate("/");
       })
       .catch((err) => setErrorMessage(err.message));
   };
@@ -75,6 +100,7 @@ const Login = () => {
             <input
               type="email"
               name="email"
+              ref={emailRef}
               className="input"
               placeholder="Email"
               required
@@ -98,7 +124,7 @@ const Login = () => {
               </button>
             </div>
 
-            <div>
+            <div onClick={handleResetPassword}>
               <a className="link link-hover">Forgot password?</a>
             </div>
 
