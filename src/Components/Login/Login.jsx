@@ -19,11 +19,9 @@ const Login = () => {
   const emailRef = useRef(null);
   const handleResetPassword = () => {
     if (!emailRef.current?.value) {
-      // Add null check
       setErrorMessage("Please enter your email first");
       return;
     }
-    console.log(emailRef.current.value);
     const email = emailRef.current.value;
     setErrorMessage(" ");
     sendPasswordResetEmail(auth, email)

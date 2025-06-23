@@ -119,9 +119,6 @@ const Register = () => {
                 </button>
               </div>
 
-              <div>
-                <a className="link link-hover">Forgot password?</a>
-              </div>
               {errorMessage && <p className="text-red-500">{errorMessage}</p>}
               <button className="btn btn-neutral bg-green-500 border-none mt-4">
                 Register now
